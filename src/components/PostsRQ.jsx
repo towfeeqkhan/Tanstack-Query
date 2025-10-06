@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { Link } from "react-router";
 
 function PostsRQ() {
   //      PATH              Query Key
@@ -38,13 +39,15 @@ function PostsRQ() {
         Fetch Post
       </button>
       {data?.data.map((post) => (
-        <div
-          key={post.id}
-          className="bg-gray-600 mb-5 w-[30%] p-6 mt-10 mx-auto"
-        >
-          <h3 className="text-xl font-bold">{post.title}</h3>
-          <p>{post.body}</p>
-        </div>
+        <Link to={`/rq-posts/${post.id}`}>
+          <div
+            key={post.id}
+            className="bg-gray-600 mb-5 w-[30%] p-6 mt-10 mx-auto"
+          >
+            <h3 className="text-xl font-bold">{post.title}</h3>
+            <p>{post.body}</p>
+          </div>
+        </Link>
       ))}
     </div>
   );

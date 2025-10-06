@@ -13,6 +13,7 @@ import Home from "./components/Home.jsx";
 import PostsTraditional from "./components/PostsTraditional.jsx";
 import PostsRQ from "./components/PostsRQ.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import PostDetailsRQ from "./components/PostDetailsRQ.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -20,6 +21,7 @@ const router = createBrowserRouter(
       <Route index element={<Home />} />
       <Route path="posts" element={<PostsTraditional />} />
       <Route path="rq-posts" element={<PostsRQ />} />
+      <Route path="rq-posts/:postId" element={<PostDetailsRQ />} />
     </Route>
   )
 );
