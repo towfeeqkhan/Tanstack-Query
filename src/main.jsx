@@ -14,6 +14,7 @@ import PostsTraditional from "./components/PostsTraditional.jsx";
 import PostsRQ from "./components/PostsRQ.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PostDetailsRQ from "./components/PostDetailsRQ.jsx";
+import PaginatedQueries from "./components/PaginatedQueries.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -22,6 +23,7 @@ const router = createBrowserRouter(
       <Route path="posts" element={<PostsTraditional />} />
       <Route path="rq-posts" element={<PostsRQ />} />
       <Route path="rq-posts/:postId" element={<PostDetailsRQ />} />
+      <Route path="paginated-fruits" element={<PaginatedQueries />} />
     </Route>
   )
 );
