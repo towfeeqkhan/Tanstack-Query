@@ -66,6 +66,16 @@
     { "id": "47", "name": "Gooseberry" },
     { "id": "48", "name": "Quince" },
     { "id": "49", "name": "Soursop" },
-    { "id": "50", "name": "Ugli Fruit" }
+    { "id": "50", "name": "Ugli Fruit" },
+    { "id": "51", "name": "Custard Apple" },
+    { "id": "52", "name": "Breadfruit" },
+    { "id": "53", "name": "Tamarind" },
+    { "id": "54", "name": "Longan" },
+    { "id": "55", "name": "Sapodilla" },
+    { "id": "56", "name": "Clementine" },
+    { "id": "57", "name": "Bilberry" },
+    { "id": "58", "name": "Jujube" },
+    { "id": "59", "name": "Ackee" },
+    { "id": "60", "name": "Marang" }
   ]
 }

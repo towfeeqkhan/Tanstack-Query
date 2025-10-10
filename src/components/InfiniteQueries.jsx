@@ -1,24 +1,34 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { useEffect } from "react";
+import { useInView } from "react-intersection-observer";
 
 function InfiniteQueries() {
-  const { data, isLoading, isError, error, fetchNextPage, hasNextPage } =
+  const { data, isLoading, isError, error, fetchNextPage, isFetchingNextPage } =
     useInfiniteQuery({
       queryKey: ["fruits"],
       queryFn: ({ pageParam }) => {
         return axios.get(
-          `http://localhost:4000/fruits?_limit=5&_page=${pageParam}`
+          `http://localhost:4000/fruits?_limit=12&_page=${pageParam}`
         );
       },
       initialPageParam: 1,
       getNextPageParam: (_lastPage, allPages) => {
-        if (allPages.length < 10) {
+        if (allPages.length < 5) {
           return allPages.length + 1;
         } else {
           return undefined;
         }
       },
     });
+
+  const { ref, inView } = useInView();
+
+  useEffect(() => {
+    if (inView) {
+      fetchNextPage();
+    }
+  }, [fetchNextPage, inView]);
 
   if (isLoading) {
     return <p className="text-lg text-center mt-10">Loading</p>;
@@ -41,13 +51,9 @@ function InfiniteQueries() {
           );
         });
       })}
-      <button
-        className="bg-gray-700 mt-4 p-2 rounded-2xl cursor-pointer disabled:bg-gray-400 disabled:text-gray-200 disabled:cursor-not-allowed"
-        onClick={fetchNextPage}
-        disabled={!hasNextPage}
-      >
-        Load More
-      </button>
+      <div ref={ref} className="h-10 text-center">
+        {isFetchingNextPage && "Loading..."}
+      </div>
     </div>
   );
 }
