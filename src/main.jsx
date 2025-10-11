@@ -16,6 +16,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PostDetailsRQ from "./components/PostDetailsRQ.jsx";
 import PaginatedQueries from "./components/PaginatedQueries.jsx";
 import InfiniteQueries from "./components/InfiniteQueries.jsx";
+import AddPost from "./components/AddPost.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -26,6 +27,7 @@ const router = createBrowserRouter(
       <Route path="rq-posts/:postId" element={<PostDetailsRQ />} />
       <Route path="paginated-fruits" element={<PaginatedQueries />} />
       <Route path="infinite-fruits" element={<InfiniteQueries />} />
+      <Route path="add-post" element={<AddPost />} />
     </Route>
   )
 );
