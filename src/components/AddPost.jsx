@@ -26,8 +26,34 @@ function AddPost() {
 
   const { mutate } = useMutation({
     mutationFn: addPost,
-    onSuccess: () => {
-      // 🔁 Refetch posts when new post is added
+    onMutate: async (newPost) => {
+      // Cancel outgoing refetches
+      await queryClient.cancelQueries(["posts"]);
+
+      const previousPostData = queryClient.getQueryData(["posts"]);
+      // Update cache
+      queryClient.setQueryData(["posts"], (oldQueryData) => {
+        const oldData = oldQueryData?.data || [];
+        return {
+          ...oldQueryData,
+          data: [...oldData, { ...newPost, id: String(Date.now()) }],
+        };
+      });
+
+      return {
+        previousPostData,
+      };
+    },
+
+    onError: (_error, _post, context) => {
+      // Rollback if error
+      if (context?.previousPostData) {
+        queryClient.setQueryData(["posts"], context.previousPostData);
+      }
+    },
+
+    onSettled: () => {
+      // Always refetch
       queryClient.invalidateQueries(["posts"]);
     },
   });
@@ -75,7 +101,7 @@ function AddPost() {
         </form>
       </div>
       {data?.data.map((post) => (
-        <Link to={`/rq-posts/${post.id}`}>
+        <Link key={post.id} to={`/rq-posts/${post.id}`}>
           <div
             key={post.id}
             className="bg-gray-600 mb-5 w-[30%] p-6 mt-10 mx-auto"
