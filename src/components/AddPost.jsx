@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -17,6 +17,8 @@ function AddPost() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
 
+  const queryClient = useQueryClient();
+
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["posts"],
     queryFn: fetchPosts,
@@ -24,6 +26,10 @@ function AddPost() {
 
   const { mutate } = useMutation({
     mutationFn: addPost,
+    onSuccess: () => {
+      // 🔁 Refetch posts when new post is added
+      queryClient.invalidateQueries(["posts"]);
+    },
   });
 
   function handleSubmit(e) {
